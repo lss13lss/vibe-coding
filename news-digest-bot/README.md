@@ -11,9 +11,11 @@
 核心能力：
 - 多来源抓取热点
 - 简单去重与规则分类
+- 根据关注主题、排除关键词、来源白名单做个性化筛选
 - 生成中文摘要（文本 + HTML）
 - 通过 SMTP 邮件发送
 - 支持每天定时执行
+- 使用 SQLite 记录每次运行、抓取条目和异常来源
 - 通过 `.env` 管理配置
 
 ## 1. 环境要求
@@ -51,6 +53,12 @@ EMAIL_TO=receiver1@example.com,receiver2@example.com
 # Daily send time (24h format)
 SEND_TIME=08:00
 TIMEZONE=Asia/Shanghai
+
+# Product preferences
+DB_PATH=data/newsbot.sqlite3
+PREFERRED_TOPICS=AI,创业,科技
+EXCLUDED_KEYWORDS=明星,综艺
+SOURCE_ALLOWLIST=微博热搜,百度热搜,Hacker News,36氪
 ```
 
 说明：
@@ -58,6 +66,10 @@ TIMEZONE=Asia/Shanghai
 - `EMAIL_TO`：多个收件人用英文逗号分隔
 - `SEND_TIME`：每天发送时间（`HH:MM`，24 小时制）
 - `TIMEZONE`：时区，默认 `Asia/Shanghai`
+- `DB_PATH`：SQLite 数据库路径，用于记录运行历史
+- `PREFERRED_TOPICS`：关注主题，多个用英文逗号分隔；命中后会提高排序
+- `EXCLUDED_KEYWORDS`：排除关键词，命中后不会进入简报
+- `SOURCE_ALLOWLIST`：来源白名单，留空表示允许所有来源
 
 ## 4. 本地运行
 
@@ -101,6 +113,7 @@ news-digest-bot/
 │   ├── models.py
 │   ├── pipeline.py
 │   ├── scheduler.py
+│   ├── storage.py
 │   ├── sources/
 │   │   ├── base.py
 │   │   ├── collector.py

@@ -24,6 +24,10 @@ def test_load_settings_success(tmp_path):
                 "EMAIL_TO=a@test.com,b@test.com",
                 "SEND_TIME=09:30",
                 "TIMEZONE=Asia/Shanghai",
+                "DB_PATH=/tmp/newsbot-test.sqlite3",
+                "PREFERRED_TOPICS=AI,创业",
+                "EXCLUDED_KEYWORDS=明星,综艺",
+                "SOURCE_ALLOWLIST=微博热搜,Hacker News",
             ]
         ),
     )
@@ -37,6 +41,10 @@ def test_load_settings_success(tmp_path):
     assert settings.email_to == ["a@test.com", "b@test.com"]
     assert settings.send_time.hour == 9
     assert settings.send_time.minute == 30
+    assert settings.db_path == "/tmp/newsbot-test.sqlite3"
+    assert settings.preferred_topics == ["AI", "创业"]
+    assert settings.excluded_keywords == ["明星", "综艺"]
+    assert settings.source_allowlist == ["微博热搜", "Hacker News"]
 
 
 def test_load_settings_missing_required(tmp_path):

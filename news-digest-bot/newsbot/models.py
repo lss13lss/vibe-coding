@@ -12,4 +12,6 @@ class NewsItem:
     hot: int | None = None
     summary: str = ""
     category: str = "未分类"
+    relevance_score: int = 0
+    matched_topics: list[str] = field(default_factory=list)
     fetched_at: datetime = field(default_factory=lambda: datetime.now(UTC))

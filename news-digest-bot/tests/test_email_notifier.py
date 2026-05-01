@@ -41,6 +41,10 @@ def make_settings() -> Settings:
         email_to=["a@test.com", "b@test.com"],
         send_time=time(8, 0),
         timezone=ZoneInfo("Asia/Shanghai"),
+        db_path=":memory:",
+        preferred_topics=[],
+        excluded_keywords=[],
+        source_allowlist=[],
     )
 
 

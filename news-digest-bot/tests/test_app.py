@@ -7,7 +7,7 @@ from newsbot.models import NewsItem
 from newsbot.sources.collector import CollectResult
 
 
-def make_settings() -> Settings:
+def make_settings(db_path: str = ":memory:") -> Settings:
     return Settings(
         smtp_host="smtp.test.com",
         smtp_port=587,
@@ -18,10 +18,14 @@ def make_settings() -> Settings:
         email_to=["a@test.com"],
         send_time=time(8, 0),
         timezone=ZoneInfo("Asia/Shanghai"),
+        db_path=db_path,
+        preferred_topics=["AI"],
+        excluded_keywords=[],
+        source_allowlist=[],
     )
 
 
-def test_execute_once(monkeypatch):
+def test_execute_once(monkeypatch, tmp_path):
     class FakeCollector:
         def __init__(self, sources):
             self.sources = sources
@@ -49,7 +53,8 @@ def test_execute_once(monkeypatch):
     monkeypatch.setattr("newsbot.app.SourceCollector", FakeCollector)
     monkeypatch.setattr("newsbot.app.EmailNotifier", FakeNotifier)
 
-    count, err_count = execute_once(make_settings())
+    db_path = str(tmp_path / "newsbot.sqlite3")
+    count, err_count = execute_once(make_settings(db_path))
 
     assert count == 1
     assert err_count == 1

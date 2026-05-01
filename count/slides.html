@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>《原子习惯》序言+第一章读书笔记</title>
+    <style>
+      :root {
+        --page-width: 1080px;
+        --page-height: 1350px;
+        --canvas: #d7d1c6;
+        --paper: #ffffff;
+        --ink: #111111;
+        --muted: #66645f;
+        --line: #d9d5cd;
+        --soft: #f5f2eb;
+        --soft-2: #f0ede6;
+        --cover: #111214;
+        --closing: #ebe7de;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at top, rgba(255, 255, 255, 0.58), transparent 24%),
+          linear-gradient(180deg, #d7d1c6 0%, #cfc9be 100%);
+        color: var(--ink);
+        font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC",
+          "Source Han Sans SC", sans-serif;
+      }
+
+      main {
+        padding: 52px 0 120px;
+      }
+
+      .slide {
+        width: var(--page-width);
+        height: var(--page-height);
+        margin: 0 auto 54px;
+        border-radius: 34px;
+        overflow: hidden;
+        background: var(--paper);
+        box-shadow: 0 28px 90px rgba(19, 18, 14, 0.18);
+        position: relative;
+      }
+
+      .browser {
+        height: 86px;
+        padding: 22px 28px;
+        border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        background: rgba(255, 255, 255, 0.72);
+        backdrop-filter: blur(10px);
+      }
+
+      .browser-dots {
+        display: flex;
+        gap: 10px;
+      }
+
+      .browser-dots span {
+        width: 14px;
+        height: 14px;
+        border-radius: 999px;
+        background: #dad6cf;
+      }
+
+      .address {
+        flex: 1;
+        min-width: 0;
+        border: 1px solid rgba(17, 17, 17, 0.08);
+        border-radius: 999px;
+        background: rgba(245, 242, 235, 0.9);
+        padding: 13px 20px;
+        color: transparent;
+        font-size: 20px;
+      }
+
+      .content {
+        height: calc(100% - 86px);
+        padding: 44px 56px 150px;
+        position: relative;
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+        margin-bottom: 34px;
+      }
+
+      .brand-mark {
+        font-size: 27px;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+      }
+
+      .page-no {
+        font-size: 22px;
+        color: var(--muted);
+      }
+
+      .footer {
+        position: absolute;
+        left: 56px;
+        right: 56px;
+        bottom: 42px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(17, 17, 17, 0.12);
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        font-size: 18px;
+        color: var(--muted);
+      }
+
+      .footer strong {
+        color: var(--ink);
+      }
+
+      .cover {
+        background:
+          radial-gradient(circle at top left, rgba(255, 255, 255, 0.12), transparent 26%),
+          linear-gradient(145deg, #161719 0%, #0c0d0e 52%, #1f2023 100%);
+      }
+
+      .cover .browser {
+        background: rgba(20, 21, 24, 0.76);
+        border-bottom-color: rgba(255, 255, 255, 0.08);
+      }
+
+      .cover .browser-dots span {
+        background: rgba(255, 255, 255, 0.22);
+      }
+
+      .cover .address {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.08);
+      }
+
+      .cover .brand-mark,
+      .cover .section-title,
+      .cover .cover-title,
+      .cover .footer strong {
+        color: #ffffff;
+      }
+
+      .cover .page-no,
+      .cover .footer,
+      .cover .cover-subtitle,
+      .cover .source,
+      .cover .eyebrow {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .cover .footer {
+        border-top-color: rgba(255, 255, 255, 0.12);
+      }
+
+      .closing {
+        background: linear-gradient(180deg, var(--closing) 0%, #f3f0e9 100%);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      .eyebrow {
+        font-size: 22px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+
+      .cover-title {
+        font-size: 82px;
+        line-height: 1.03;
+        font-weight: 900;
+        letter-spacing: -0.06em;
+        max-width: 900px;
+      }
+
+      .cover-subtitle {
+        margin-top: 26px;
+        max-width: 860px;
+        font-size: 31px;
+        line-height: 1.62;
+      }
+
+      .quote-box {
+        margin-top: 42px;
+        max-width: 870px;
+        padding: 12px 0 12px 24px;
+        border-left: 5px solid rgba(255, 255, 255, 0.88);
+        font-size: 40px;
+        line-height: 1.42;
+        font-weight: 700;
+      }
+
+      .source {
+        margin-top: 30px;
+        font-size: 22px;
+      }
+
+      .section-title {
+        font-size: 64px;
+        line-height: 1.08;
+        font-weight: 900;
+        letter-spacing: -0.05em;
+        margin-bottom: 20px;
+      }
+
+      .section-intro {
+        max-width: 900px;
+        font-size: 28px;
+        line-height: 1.68;
+        color: #262626;
+      }
+
+      .cards,
+      .bullet-list,
+      .number-list,
+      .timeline {
+        display: grid;
+        gap: 18px;
+        margin-top: 28px;
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        background: var(--soft);
+        border-radius: 22px;
+        padding: 24px 28px;
+      }
+
+      .card-title {
+        font-size: 22px;
+        color: var(--muted);
+        margin-bottom: 10px;
+      }
+
+      .card-body {
+        font-size: 30px;
+        line-height: 1.58;
+        font-weight: 700;
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-top: 28px;
+      }
+
+      .stat {
+        border: 1px solid var(--line);
+        background: #fbfaf7;
+        border-radius: 24px;
+        padding: 24px;
+      }
+
+      .stat-label {
+        font-size: 22px;
+        color: var(--muted);
+        margin-bottom: 10px;
+      }
+
+      .stat-value {
+        font-size: 46px;
+        line-height: 1.05;
+        font-weight: 900;
+        letter-spacing: -0.05em;
+        margin-bottom: 12px;
+      }
+
+      .stat-copy {
+        font-size: 25px;
+        line-height: 1.58;
+      }
+
+      .left-line {
+        margin-top: 30px;
+        padding-left: 22px;
+        border-left: 6px solid #111111;
+        font-size: 32px;
+        line-height: 1.6;
+      }
+
+      .timeline-item {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .timeline-tag {
+        border-radius: 999px;
+        background: #111111;
+        color: #ffffff;
+        font-size: 22px;
+        font-weight: 800;
+        line-height: 1;
+        padding: 12px 16px;
+        text-align: center;
+        margin-top: 8px;
+      }
+
+      .timeline-copy {
+        border: 1px solid var(--line);
+        background: #fbfaf7;
+        border-radius: 22px;
+        padding: 22px 24px;
+      }
+
+      .timeline-copy p {
+        font-size: 28px;
+        line-height: 1.6;
+      }
+
+      .number-item {
+        display: grid;
+        grid-template-columns: 76px 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .number {
+        font-size: 48px;
+        line-height: 1;
+        font-weight: 900;
+        letter-spacing: -0.05em;
+      }
+
+      .number-copy {
+        border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+        padding-bottom: 16px;
+      }
+
+      .number-copy h3 {
+        font-size: 32px;
+        line-height: 1.35;
+        font-weight: 800;
+        margin-bottom: 6px;
+      }
+
+      .number-copy p {
+        font-size: 27px;
+        line-height: 1.62;
+      }
+
+      .bullet {
+        display: grid;
+        grid-template-columns: 18px 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .bullet-dot {
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        background: #111111;
+        margin-top: 14px;
+      }
+
+      .bullet p {
+        font-size: 29px;
+        line-height: 1.62;
+      }
+
+      .cta {
+        margin-top: 34px;
+        border-radius: 28px;
+        border: 1px solid rgba(17, 17, 17, 0.08);
+        background: rgba(255, 255, 255, 0.78);
+        padding: 28px 32px;
+      }
+
+      .cta h3 {
+        font-size: 34px;
+        line-height: 1.35;
+        font-weight: 900;
+        margin-bottom: 12px;
+      }
+
+      .cta p {
+        font-size: 27px;
+        line-height: 1.65;
+      }
+
+      .underline {
+        text-decoration: underline;
+        text-decoration-thickness: 4px;
+        text-underline-offset: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="slide cover">
+        <div class="browser">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="address"></div>
+        </div>
+        <div class="content">
+          <div class="header">
+            <div class="brand-mark">lss在AI时代</div>
+            <div class="page-no">01</div>
+          </div>
+          <div class="eyebrow">Atomic Habits</div>
+          <h1 class="cover-title">《原子习惯》序言+第一章<br />到底在讲什么？</h1>
+          <p class="cover-subtitle">
+            不是突然下定决心改变人生，而是先看见那些每天都在重复的小动作。
+          </p>
+          <div class="quote-box">
+            真正改变一个人的，很多时候不是某个强烈瞬间，而是你每天重复在做什么。
+          </div>
+          <div class="source">读书感悟 / 习惯养成 / 序言 + 第一章</div>
+          <div class="footer">
+            <div><strong>lss在AI时代</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="browser">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="address"></div>
+        </div>
+        <div class="content">
+          <div class="header">
+            <div class="brand-mark">lss在AI时代</div>
+            <div class="page-no">02</div>
+          </div>
+          <h2 class="section-title">为什么想重读<br />《原子习惯》？</h2>
+          <p class="section-intro">
+            很多人的问题，不是不知道该做什么，而是明明知道，却很难稳定地坚持下去。
+          </p>
+          <div class="cards">
+            <div class="card">
+              <div class="card-title">我们都懂的道理</div>
+              <div class="card-body">读书、运动、早睡、学习，本身并不陌生。</div>
+            </div>
+            <div class="card">
+              <div class="card-title">真正困难的部分</div>
+              <div class="card-body">不是开始一次，而是让它长期、稳定、自然地发生。</div>
+            </div>
+            <div class="card">
+              <div class="card-title">这本书的价值</div>
+              <div class="card-body">它不是只讲技巧，而是在先纠正我们对“改变”的理解。</div>
+            </div>
+          </div>
+          <div class="footer">
+            <div><strong>习惯问题</strong> 往往不是认知问题，而是持续机制问题</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="browser">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="address"></div>
+        </div>
+        <div class="content">
+          <div class="header">
+            <div class="brand-mark">lss在AI时代</div>
+            <div class="page-no">03</div>
+          </div>
+          <h2 class="section-title">第一层提醒：<br />改变不是靠一次狠下心</h2>
+          <p class="section-intro">
+            我们总把改变想得很激烈，好像一定要突然顿悟、突然自律、突然变得很厉害。
+          </p>
+          <div class="left-line">
+            但现实更常见的情况是：<span class="underline">决定你会成为什么样的人，不是某个重大决定，而是你每天重复在做什么。</span>
+          </div>
+          <div class="bullet-list">
+            <div class="bullet">
+              <div class="bullet-dot"></div>
+              <p>习惯性拿起手机，还是习惯性翻开书。</p>
+            </div>
+            <div class="bullet">
+              <div class="bullet-dot"></div>
+              <p>习惯性拖延，还是习惯性先做一点点。</p>
+            </div>
+            <div class="bullet">
+              <div class="bullet-dot"></div>
+              <p>这些动作都很小，但长期会把人带向完全不同的方向。</p>
+            </div>
+          </div>
+          <div class="footer">
+            <div><strong>关键词</strong> 重复，而不是爆发</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="browser">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="address"></div>
+        </div>
+        <div class="content">
+          <div class="header">
+            <div class="brand-mark">lss在AI时代</div>
+            <div class="page-no">04</div>
+          </div>
+          <h2 class="section-title">习惯最核心的力量：<br />复利效应</h2>
+          <p class="section-intro">
+            你今天进步一点点，明天再进步一点点，短期未必明显，但时间一拉长，差距会被持续放大。
+          </p>
+          <div class="split">
+            <div class="stat">
+              <div class="stat-label">短期感受</div>
+              <div class="stat-value">几乎没变化</div>
+              <div class="stat-copy">因为每次改善都很小，所以很容易被忽略。</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">长期结果</div>
+              <div class="stat-value">差距越来越大</div>
+              <div class="stat-copy">重复会让微小动作慢慢累积成完全不同的人生轨迹。</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">真正关键</div>
+              <div class="stat-value">持续性</div>
+              <div class="stat-copy">真正造就巨大差异的，往往不是惊人的一次，而是微不足道的很多次。</div>
+            </div>
+          </div>
+          <div class="footer">
+            <div><strong>复利思维</strong> 时间会放大你重复的东西</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="browser">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="address"></div>
+        </div>
+        <div class="content">
+          <div class="header">
+            <div class="brand-mark">lss在AI时代</div>
+            <div class="page-no">05</div>
+          </div>
+          <h2 class="section-title">为什么很多人坚持不下去？<br />因为太想立刻看到结果</h2>
+          <p class="section-intro">
+            习惯这件事最反直觉的地方在于：它的力量往往不是第一天就能看见，而是在很长一段时间后才突然显现。
+          </p>
+          <div class="cards">
+            <div class="card">
+              <div class="card-title">我们喜欢什么</div>
+              <div class="card-body">喜欢看得见的变化，喜欢立刻有效果。</div>
+            </div>
+            <div class="card">
+              <div class="card-title">习惯偏偏如何运作</div>
+              <div class="card-body">前期安静、缓慢、甚至像没有结果，但积累没有停止。</div>
+            </div>
+            <div class="card">
+              <div class="card-title">危险时刻</div>
+              <div class="card-body">正是在“好像没用”的阶段，最容易放弃。</div>
+            </div>
+          </div>
+          <div class="footer">
+            <div><strong>难点</strong> 不是不会做，而是看不到回报时还能继续做</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="browser">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="address"></div>
+        </div>
+        <div class="content">
+          <div class="header">
+            <div class="brand-mark">lss在AI时代</div>
+            <div class="page-no">06</div>
+          </div>
+          <h2 class="section-title">书里这个概念，<br />我印象很深：失望之谷</h2>
+          <p class="section-intro">
+            很多人努力一段时间后开始怀疑自己，不是因为没有进步，而是进步还没有显现出来。
+          </p>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-tag">开始</div>
+              <div class="timeline-copy">
+                <p>我已经行动了，也在认真改变，可结果没有马上出现。</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-tag">怀疑</div>
+              <div class="timeline-copy">
+                <p>是不是我不行？是不是方法没用？是不是努力根本没有意义？</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-tag">真相</div>
+              <div class="timeline-copy">
+                <p>很多努力并没有消失，它只是还在积累，还没到肉眼可见的那一刻。</p>
+              </div>
+            </div>
+          </div>
+          <div class="footer">
+            <div><strong>失望之谷</strong> 往往是长期改变里最容易误判自己的阶段</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="browser">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="address"></div>
+        </div>
+        <div class="content">
+          <div class="header">
+            <div class="brand-mark">lss在AI时代</div>
+            <div class="page-no">07</div>
+          </div>
+          <h2 class="section-title">冰块融化的比喻，<br />真的很能安慰人</h2>
+          <p class="section-intro">
+            冰块从很低的温度一点点升温，在还没有到融化那个点之前，看起来像什么都没发生。
+          </p>
+          <div class="number-list">
+            <div class="number-item">
+              <div class="number">1</div>
+              <div class="number-copy">
+                <h3>表面没有变化</h3>
+                <p>温度在升高，但冰块还没融化，所以你会以为努力无效。</p>
+              </div>
+            </div>
+            <div class="number-item">
+              <div class="number">2</div>
+              <div class="number-copy">
+                <h3>变化其实一直在发生</h3>
+                <p>只是还没有跨过那个关键点，结果暂时没办法被看见。</p>
+              </div>
+            </div>
+            <div class="number-item">
+              <div class="number">3</div>
+              <div class="number-copy">
+                <h3>很多重要的成长都这样</h3>
+                <p>读书、健身、学习新东西，前期常常都很安静，也很慢。</p>
+              </div>
+            </div>
+          </div>
+          <div class="footer">
+            <div><strong>关键提醒</strong> 短期没反馈，不等于长期没积累</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="browser">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="address"></div>
+        </div>
+        <div class="content">
+          <div class="header">
+            <div class="brand-mark">lss在AI时代</div>
+            <div class="page-no">08</div>
+          </div>
+          <h2 class="section-title">另一个关键观点：<br />目标没有那么重要，系统才重要</h2>
+          <p class="section-intro">
+            目标当然有意义，它告诉你方向；但真正决定你能不能走到那个结果的，是你每天如何运转。
+          </p>
+          <div class="split">
+            <div class="stat">
+              <div class="stat-label">目标</div>
+              <div class="stat-value">告诉你想去哪</div>
+              <div class="stat-copy">一年读多少本书、减多少斤、成为更自律的人。</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">系统</div>
+              <div class="stat-value">决定你怎么到达</div>
+              <div class="stat-copy">有没有让自己每天自然开始的环境、流程和节奏。</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">结果差异</div>
+              <div class="stat-value">来自长期运转</div>
+              <div class="stat-copy">很多人目标差不多，但能否坚持，核心差在系统设计。</div>
+            </div>
+          </div>
+          <div class="footer">
+            <div><strong>系统思维</strong> 不是喊口号，而是把习惯塞进日常生活</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="browser">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="address"></div>
+        </div>
+        <div class="content">
+          <div class="header">
+            <div class="brand-mark">lss在AI时代</div>
+            <div class="page-no">09</div>
+          </div>
+          <h2 class="section-title">所以真正有效的改变，<br />更像这 4 件事</h2>
+          <p class="section-intro">
+            比起给自己很多大目标，我现在更想先把真正重要的小习惯，一点一点建立起来。
+          </p>
+          <div class="bullet-list">
+            <div class="bullet">
+              <div class="bullet-dot"></div>
+              <p>别迷信某几天的热血，先让动作变得足够小、足够容易开始。</p>
+            </div>
+            <div class="bullet">
+              <div class="bullet-dot"></div>
+              <p>别只盯结果，先优化每天会重复发生的流程。</p>
+            </div>
+            <div class="bullet">
+              <div class="bullet-dot"></div>
+              <p>别因为短期没有反馈就否定自己，很多变化本来就需要时间显现。</p>
+            </div>
+            <div class="bullet">
+              <div class="bullet-dot"></div>
+              <p>别想着一口气变很强，先把“可以持续”放在第一位。</p>
+            </div>
+          </div>
+          <div class="footer">
+            <div><strong>落点</strong> 小、稳、能重复，才是真正会改变人的东西</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide closing">
+        <div class="browser">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="address"></div>
+        </div>
+        <div class="content">
+          <div class="header">
+            <div class="brand-mark">lss在AI时代</div>
+            <div class="page-no">10</div>
+          </div>
+          <h2 class="section-title">《原子习惯》序言+第一章<br />给我的一句总结</h2>
+          <div class="left-line">
+            真正决定未来的，可能不是某个突然变强的瞬间，而是<span class="underline">今天这些看似很小的行为</span>。
+          </div>
+          <div class="cta">
+            <h3>你最近最想养成的一个小习惯是什么？</h3>
+            <p>
+              如果你也在读《原子习惯》，或者也在重新整理自己的生活节奏，欢迎一起交流。
+            </p>
+          </div>
+          <div class="footer">
+            <div><strong>lss在AI时代</strong> 记录阅读，也记录那些缓慢但真实的改变</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

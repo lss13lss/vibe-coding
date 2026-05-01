@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>《我为什么决定做「lss在AI时代」这个账号》</title>
+    <style>
+      :root {
+        --page-width: 1920px;
+        --page-height: 1080px;
+        --ink: #101010;
+        --muted: #77716b;
+        --line: rgba(17, 17, 17, 0.08);
+        --paper: #fbfaf7;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #d8d2c8;
+        color: var(--ink);
+        font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+      }
+      main { padding: 48px 0 120px; }
+      .slide {
+        width: var(--page-width);
+        height: var(--page-height);
+        margin: 0 auto 56px;
+        border-radius: 36px;
+        overflow: hidden;
+        position: relative;
+        background: var(--paper);
+        box-shadow: 0 28px 90px rgba(18, 18, 18, 0.12);
+        border: 1px solid rgba(17, 17, 17, 0.06);
+      }
+      .browser {
+        height: 84px;
+        padding: 22px 28px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.78);
+        backdrop-filter: blur(12px);
+      }
+      .browser-dots { display: flex; gap: 10px; }
+      .browser-dots span { width: 14px; height: 14px; border-radius: 999px; }
+      .browser-dots span:nth-child(1) { background: #ff5f57; }
+      .browser-dots span:nth-child(2) { background: #febc2e; }
+      .browser-dots span:nth-child(3) { background: #28c840; }
+      .address {
+        flex: 1;
+        min-width: 0;
+        padding: 13px 18px;
+        border-radius: 999px;
+        border: 1px solid rgba(17, 17, 17, 0.08);
+        background: rgba(245, 241, 235, 0.92);
+      }
+      .cover {
+        background:
+          radial-gradient(circle at top left, rgba(255,255,255,0.08), transparent 28%),
+          linear-gradient(135deg, #121213 0%, #0c0c0d 50%, #1a1a1d 100%);
+        color: #f8f7f3;
+      }
+      .cover .browser {
+        background: rgba(18,18,18,0.42);
+        border-bottom-color: rgba(255,255,255,0.08);
+      }
+      .cover .address {
+        background: rgba(255,255,255,0.08);
+        border-color: rgba(255,255,255,0.08);
+      }
+      .cover .page-no, .cover .subtitle { color: rgba(255,255,255,0.82); }
+      .content {
+        height: calc(100% - 84px);
+        padding: 56px 82px 68px;
+        display: flex;
+        flex-direction: column;
+      }
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 34px;
+      }
+      .brand {
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+      }
+      .page-no {
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+      h1,h2,p { margin: 0; }
+      .cover-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 44px;
+        flex: 1;
+        align-items: start;
+      }
+      .title {
+        font-size: 92px;
+        line-height: 1.02;
+        font-weight: 900;
+        letter-spacing: -0.06em;
+        max-width: 1040px;
+      }
+      .subtitle {
+        margin-top: 28px;
+        max-width: 980px;
+        font-size: 36px;
+        line-height: 1.56;
+      }
+      .quote-box {
+        margin-top: 42px;
+        max-width: 980px;
+        border-left: 6px solid rgba(255,255,255,0.92);
+        padding-left: 28px;
+        font-size: 42px;
+        line-height: 1.46;
+        font-weight: 760;
+      }
+      .cover-image-card,
+      .card,
+      .image-card {
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        background: linear-gradient(180deg, #fbf8f2 0%, #f4ede2 100%);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.72);
+      }
+      .cover-image-card { padding: 22px; align-self: end; }
+      .cover-image-wrap {
+        height: 360px;
+        border-radius: 22px;
+        overflow: hidden;
+        background: rgba(255,255,255,0.08);
+      }
+      .cover-image-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .two-col {
+        display: grid;
+        grid-template-columns: 0.94fr 1.06fr;
+        gap: 40px;
+        flex: 1;
+      }
+      .left-block { display: flex; flex-direction: column; }
+      .section-title {
+        font-size: 76px;
+        line-height: 1.05;
+        font-weight: 900;
+        letter-spacing: -0.05em;
+        max-width: 860px;
+      }
+      .section-intro {
+        margin-top: 22px;
+        max-width: 780px;
+        font-size: 29px;
+        line-height: 1.7;
+        color: #282828;
+      }
+      .callout {
+        margin-top: 28px;
+        padding-left: 24px;
+        border-left: 6px solid #111111;
+        max-width: 1040px;
+        font-size: 34px;
+        line-height: 1.58;
+        font-weight: 760;
+      }
+      .callout-wide { max-width: 1180px; }
+      .stack {
+        display: grid;
+        gap: 20px;
+      }
+      .three-col {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-top: 34px;
+      }
+      .card { padding: 28px 30px; }
+      .card .index {
+        font-size: 20px;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+      .card p {
+        font-size: 28px;
+        line-height: 1.62;
+        color: #1e1e1e;
+      }
+      .bullets {
+        display: grid;
+        gap: 22px;
+        margin-top: 30px;
+      }
+      .bullet {
+        display: grid;
+        grid-template-columns: 18px 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+      .dot {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #111111;
+        margin-top: 16px;
+      }
+      .bullet p {
+        font-size: 30px;
+        line-height: 1.68;
+      }
+      .image-card {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .image-wrap {
+        flex: 1;
+        min-height: 430px;
+        border-radius: 22px;
+        overflow: hidden;
+        background: #e9e1d5;
+        border: 1px solid #ddd4c7;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .image-wrap img {
+        max-width: 100%;
+        max-height: 100%;
+        display: block;
+        object-fit: contain;
+      }
+      .image-caption {
+        font-size: 21px;
+        line-height: 1.62;
+        color: #6b655f;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      
+    <section class="slide cover">
+      <div class="browser">
+        <div class="browser-dots"><span></span><span></span><span></span></div>
+        <div class="address"></div>
+      </div>
+      <div class="content">
+        <div class="topbar">
+          <div class="brand">lss在AI时代</div>
+          <div class="page-no">01</div>
+        </div>
+        <div class="cover-grid">
+          <div>
+            <h1 class="title">《我为什么决定做「lss在AI时代」这个账号》</h1>
+            <p class="subtitle">从对刷 AI 内容感兴趣，到因为跟不上而焦虑，我慢慢意识到：真正重要的不是围观变化，而是把 AI 接进自己的真实生活。</p>
+            <div class="quote-box">我想记录的，不是 AI 有多热，而是一个普通人怎样从真实需求出发，重新学习、重新行动。</div>
+          </div>
+          <div class="cover-image-card">
+                  <div class="cover-image-wrap">
+                    <img src="file:///Users/jiawangliang/konwledge%20base/lss/attachments/6de421618fffe3068739baed0672d0035842e1ba.jpg@1052w_!web-dynamic.webp" alt="封面辅助图" />
+                  </div>
+                </div>
+        </div>
+      </div>
+    </section>
+  
+      
+    <section class="slide">
+      <div class="browser">
+        <div class="browser-dots"><span></span><span></span><span></span></div>
+        <div class="address"></div>
+      </div>
+      <div class="content">
+        <div class="topbar">
+          <div class="brand">lss在AI时代</div>
+          <div class="page-no">02</div>
+        </div>
+        <div class="two-col">
+          <div class="left-block">
+            <h2 class="section-title">AI离我们越来越近</h2>
+            <p class="section-intro">AI 不再只是新闻里的技术进展，它已经开始进入学习、工作和生活场景。</p>
+            <div class="callout">真正让我感兴趣的，不只是模型变强了，而是 AI 正在拓宽普通人的能力边界。</div>
+          </div>
+          <div class="stack">
+            
+        <div class="card">
+          <div class="index">01</div>
+          <p>新的模型能力和工具更新，正在把很多原本做不到的事情变得可行。</p>
+        </div>
+      
+
+        <div class="card">
+          <div class="index">02</div>
+          <p>它带来的吸引力，不只是效率提升，更是能力边界被打开的感觉。</p>
+        </div>
+      
+
+        <div class="card">
+          <div class="index">03</div>
+          <p>也正因为如此，我开始认真思考：普通人到底该怎样真正进入这个变化。</p>
+        </div>
+      
+          </div>
+        </div>
+      </div>
+    </section>
+  
+
+    <section class="slide">
+      <div class="browser">
+        <div class="browser-dots"><span></span><span></span><span></span></div>
+        <div class="address"></div>
+      </div>
+      <div class="content">
+        <div class="topbar">
+          <div class="brand">lss在AI时代</div>
+          <div class="page-no">03</div>
+        </div>
+        <div class="two-col">
+          <div class="left-block">
+            <h2 class="section-title">从感兴趣到焦虑</h2>
+            <p class="section-intro">问题不是信息太少，而是看得越多、越没有自己的实践场景，焦虑反而越强。</p>
+            <div class="callout">当别人都在快速探索 AI，而我还停留在观望时，我开始担心自己会被时代甩下。</div>
+          </div>
+          <div class="stack">
+            
+        <div class="card">
+          <div class="index">01</div>
+          <p>缺少自己的实操场景，很多内容并没有被我真正吸收和内化。</p>
+        </div>
+      
+
+        <div class="card">
+          <div class="index">02</div>
+          <p>大家讨论的已经不只是 AI 强不强，而是谁会被替代、谁会被重塑。</p>
+        </div>
+      
+
+        <div class="card">
+          <div class="index">03</div>
+          <p>焦虑最后落到一个问题上：如果 AI 能做得更好，我未来的价值在哪里？</p>
+        </div>
+      
+          </div>
+        </div>
+      </div>
+    </section>
+  
+
+    <section class="slide">
+      <div class="browser">
+        <div class="browser-dots"><span></span><span></span><span></span></div>
+        <div class="address"></div>
+      </div>
+      <div class="content">
+        <div class="topbar">
+          <div class="brand">lss在AI时代</div>
+          <div class="page-no">04</div>
+        </div>
+        <div class="two-col">
+          <div class="left-block">
+            <h2 class="section-title">技术之外，还有人生阶段</h2>
+            <p class="section-intro">AI 只是表层触发器，更深的焦虑来自毕业、进入社会和未来的不确定。</p>
+            <div class="callout">我意识到，自己担心的不只是 AI，而是当既有成长路径结束后，我该怎么面对新的生活。</div>
+          </div>
+          <div class="stack">
+            
+        <div class="card">
+          <div class="index">01</div>
+          <p>离开校园之后，不再只是沿着考试、成绩和既定路线继续往前走。</p>
+        </div>
+      
+
+        <div class="card">
+          <div class="index">02</div>
+          <p>对工作、生活和成长本来就有迷茫，AI 的出现把这种不确定进一步放大。</p>
+        </div>
+      
+
+        <div class="card">
+          <div class="index">03</div>
+          <p>与其继续停留在担心里，不如主动拥抱变化，并在这个过程中提升自己。</p>
+        </div>
+      
+          </div>
+        </div>
+      </div>
+    </section>
+  
+
+    <section class="slide">
+      <div class="browser">
+        <div class="browser-dots"><span></span><span></span><span></span></div>
+        <div class="address"></div>
+      </div>
+      <div class="content">
+        <div class="topbar">
+          <div class="brand">lss在AI时代</div>
+          <div class="page-no">05</div>
+        </div>
+        <div class="two-col">
+          <div class="left-block">
+            <h2 class="section-title">AI 时代的重新教育</h2>
+            <p class="section-intro">一次关于“AI 时代的重新教育”的讨论，帮我把问题从工具层面重新拉回到了人的层面。</p>
+            <div class="bullets">
+              
+        <div class="bullet">
+          <div class="dot"></div>
+          <p>关键不是知道多少工具，而是能不能真正和 AI 协作。</p>
+        </div>
+      
+
+        <div class="bullet">
+          <div class="dot"></div>
+          <p>真正重要的是把 AI 接入学习、工作和生活，而不是停留在围观层面。</p>
+        </div>
+      
+
+        <div class="bullet">
+          <div class="dot"></div>
+          <p>这让我第一次把 AI 看成一种重塑自己的机会。</p>
+        </div>
+      
+            </div>
+          </div>
+          <div class="image-card">
+            <div class="image-wrap">
+              <img src="file:///Users/jiawangliang/konwledge%20base/lss/attachments/6de421618fffe3068739baed0672d0035842e1ba.jpg@1052w_!web-dynamic.webp" alt="“AI 时代的重新教育”这个概念，让我开始重新理解 AI。" />
+            </div>
+            <p class="image-caption">“AI 时代的重新教育”这个概念，让我开始重新理解 AI。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+
+    <section class="slide">
+      <div class="browser">
+        <div class="browser-dots"><span></span><span></span><span></span></div>
+        <div class="address"></div>
+      </div>
+      <div class="content">
+        <div class="topbar">
+          <div class="brand">lss在AI时代</div>
+          <div class="page-no">06</div>
+        </div>
+        <div class="two-col">
+          <div class="left-block">
+            <h2 class="section-title">从自身实际出发，实践使用AI</h2>
+            <p class="section-intro">刷内容、听播客、收藏 prompt，很容易制造一种“我已经在学 AI”的错觉。</p>
+            <div class="callout">真正重要的，不是照搬别人的提效方法，而是从自己的真实需求出发，把 AI 真正用起来。</div>
+          </div>
+          <div class="stack">
+            
+        <div class="card">
+          <div class="index">01</div>
+          <p>看了很多，不代表真的会用；知道很多概念，也不代表已经形成自己的方法。</p>
+        </div>
+      
+
+        <div class="card">
+          <div class="index">02</div>
+          <p>工作需求只是生活的一部分，如果只盯着这一部分，反而会限制思维和创造力。</p>
+        </div>
+      
+
+        <div class="card">
+          <div class="index">03</div>
+          <p>比起追着别人的答案走，我更想围绕自己的学习、表达和生活问题去和 AI 对话。</p>
+        </div>
+      
+          </div>
+        </div>
+      </div>
+    </section>
+  
+
+    <section class="slide">
+      <div class="browser">
+        <div class="browser-dots"><span></span><span></span><span></span></div>
+        <div class="address"></div>
+      </div>
+      <div class="content">
+        <div class="topbar">
+          <div class="brand">lss在AI时代</div>
+          <div class="page-no">07</div>
+        </div>
+        <div class="two-col">
+          <div class="left-block">
+            <h2 class="section-title">不再旁观，而是开始实践</h2>
+            <p class="section-intro">所以我决定把这段从观望到实践的过程，直接公开记录下来。</p>
+            <div class="callout">这个账号不是为了讲技术，而是想记录一个普通人怎样把 AI 融进真实生活，并在这个过程中重新练习成长。</div>
+          </div>
+          <div class="stack">
+            
+        <div class="card">
+          <div class="index">01</div>
+          <p>我会记录 AI 如何帮助我学习、表达、认知和行动。</p>
+        </div>
+      
+
+        <div class="card">
+          <div class="index">02</div>
+          <p>也会记录我和 AI 一起做成了什么，以及哪些地方还在持续优化。</p>
+        </div>
+      
+
+        <div class="card">
+          <div class="index">03</div>
+          <p>如果你也对未来有些迷茫，也许这里能提供一个真实的同行样本。</p>
+        </div>
+      
+          </div>
+        </div>
+      </div>
+    </section>
+  
+    </main>
+  </body>
+</html>

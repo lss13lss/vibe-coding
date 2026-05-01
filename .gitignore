@@ -1,0 +1,5 @@
+.DS_Store
+douyin_transcriber/output/
+douyin_transcriber/.cache/
+__pycache__/
+.pytest_cache/

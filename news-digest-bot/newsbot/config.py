@@ -23,6 +23,10 @@ class Settings:
     email_to: list[str]
     send_time: time
     timezone: ZoneInfo
+    db_path: str
+    preferred_topics: list[str]
+    excluded_keywords: list[str]
+    source_allowlist: list[str]
 
 
 def _must_get(name: str, env: dict[str, str]) -> str:
@@ -56,6 +60,12 @@ def _parse_send_time(raw: str) -> time:
         raise ConfigError("SEND_TIME must be HH:MM") from exc
 
 
+def _parse_list(raw: str | None) -> list[str]:
+    if raw is None:
+        return []
+    return [item.strip() for item in raw.split(",") if item.strip()]
+
+
 def load_settings(env_file: str | None = None) -> Settings:
     if env_file is None:
         load_dotenv()
@@ -83,6 +93,11 @@ def load_settings(env_file: str | None = None) -> Settings:
     except Exception as exc:
         raise ConfigError(f"Invalid TIMEZONE: {timezone_name}") from exc
 
+    db_path = env.get("DB_PATH", "data/newsbot.sqlite3").strip() or "data/newsbot.sqlite3"
+    preferred_topics = _parse_list(env.get("PREFERRED_TOPICS"))
+    excluded_keywords = _parse_list(env.get("EXCLUDED_KEYWORDS"))
+    source_allowlist = _parse_list(env.get("SOURCE_ALLOWLIST"))
+
     return Settings(
         smtp_host=smtp_host,
         smtp_port=smtp_port,
@@ -93,4 +108,8 @@ def load_settings(env_file: str | None = None) -> Settings:
         email_to=email_to,
         send_time=send_time,
         timezone=tz,
+        db_path=db_path,
+        preferred_topics=preferred_topics,
+        excluded_keywords=excluded_keywords,
+        source_allowlist=source_allowlist,
     )

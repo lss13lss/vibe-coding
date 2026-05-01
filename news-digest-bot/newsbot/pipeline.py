@@ -42,6 +42,34 @@ def attach_categories(items: list[NewsItem]) -> list[NewsItem]:
     return items
 
 
+def apply_user_preferences(
+    items: list[NewsItem],
+    preferred_topics: list[str],
+    excluded_keywords: list[str],
+    source_allowlist: list[str],
+) -> list[NewsItem]:
+    allowset = {source.lower() for source in source_allowlist}
+    excluded = [keyword.lower() for keyword in excluded_keywords]
+    topics = [topic.lower() for topic in preferred_topics]
+
+    filtered: list[NewsItem] = []
+    for item in items:
+        text = f"{item.title} {item.summary} {item.category} {item.source}".lower()
+        if allowset and item.source.lower() not in allowset:
+            continue
+        if any(keyword in text for keyword in excluded):
+            continue
+
+        matched = [topic for topic in preferred_topics if topic.lower() in text]
+        item.matched_topics = matched
+        item.relevance_score = len(matched) * 100 + (item.hot or 0) // 10000
+        filtered.append(item)
+
+    if topics:
+        return sorted(filtered, key=lambda item: (item.relevance_score, item.hot or 0), reverse=True)
+    return sorted(filtered, key=lambda item: (item.hot or 0), reverse=True)
+
+
 def build_chinese_summary(items: list[NewsItem], errors: list[str]) -> str:
     grouped: dict[str, list[NewsItem]] = defaultdict(list)
     for item in items:
@@ -61,7 +89,8 @@ def build_chinese_summary(items: list[NewsItem], errors: list[str]) -> str:
         lines.append(f"\n[{category}] {len(group)} 条")
         for idx, item in enumerate(group[:8], start=1):
             hot = f"（热度:{item.hot}）" if item.hot is not None else ""
-            lines.append(f"{idx}. {item.title}{hot} - {item.source}")
+            matched = f"（关注:{'、'.join(item.matched_topics)}）" if item.matched_topics else ""
+            lines.append(f"{idx}. {item.title}{hot}{matched} - {item.source}")
 
     return "\n".join(lines)
 
@@ -86,7 +115,8 @@ def build_html_digest(items: list[NewsItem], errors: list[str]) -> str:
         parts.append(f"<h3>{category}（{len(group)}）</h3><ol>")
         for item in group[:8]:
             hot = f"（热度:{item.hot}）" if item.hot is not None else ""
-            parts.append(f"<li><a href='{item.url}'>{item.title}</a>{hot} - {item.source}</li>")
+            matched = f"（关注:{'、'.join(item.matched_topics)}）" if item.matched_topics else ""
+            parts.append(f"<li><a href='{item.url}'>{item.title}</a>{hot}{matched} - {item.source}</li>")
         parts.append("</ol>")
 
     parts.append("</body></html>")
